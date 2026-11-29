@@ -109,7 +109,6 @@ const SiteFooter = () => {
         <nav aria-label="Legal">
           <Link to="/privacy-policy">Privacy</Link>
           <Link to="/terms-and-conditions">Terms</Link>
-          <Link to="/refund-policy">Refunds</Link>
         </nav>
       </div>
     </div>

@@ -943,8 +943,6 @@ const CinematicHome = () => {
               <Link to="/privacy-policy" className={styles.footerLegalLink}>Privacy</Link>
               <span aria-hidden="true">·</span>
               <Link to="/terms-and-conditions" className={styles.footerLegalLink}>Terms</Link>
-              <span aria-hidden="true">·</span>
-              <Link to="/refund-policy" className={styles.footerLegalLink}>Refunds</Link>
             </div>
           </div>
         </footer>
