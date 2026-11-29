@@ -6,7 +6,7 @@
  * - image-based lighting (RoomEnvironment) and ACES tone mapping for a
  *   softer, more premium look, plus a cheap additive glow on the main rings
  * - the whole structure tilting towards the pointer
- * - a scroll zoom: scrolling down flies the camera in, scrolling up pulls it back out
+ * - a scroll zoom: scrolling down zooms out, scrolling up zooms back in
  * - rendering paused when off screen or when the tab is hidden
  * - a lighter build on phones and low-power devices
  *
@@ -217,12 +217,11 @@ const HeroScene = ({ pointerRef }) => {
       const exit = gsap.timeline({
         scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1.2 },
       });
-      // Scroll zoom: scrolling down flies the camera into the scene,
-      // scrolling back up pulls it out again (scrubbed, so fully reversible).
-      // To flip the direction, swap ZOOM_IN_Z and the camera's start z (6).
-      const ZOOM_IN_Z = 2.2;
+      // Scroll zoom: scrolling down pulls the camera back (zoom out),
+      // scrolling up brings it back in (scrubbed, so fully reversible).
+      const ZOOM_OUT_Z = 12;
       exit
-        .to(camera.position, { z: ZOOM_IN_Z, ease: 'power1.out' }, 0)
+        .to(camera.position, { z: ZOOM_OUT_Z, ease: 'power1.out' }, 0)
         .to(root.rotation, { x: 0.35, y: -0.9, ease: 'none' }, 0)
         .to(container, { opacity: 0, ease: 'power2.in' }, 0.55);
     }, container);
