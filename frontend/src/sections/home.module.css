@@ -1153,6 +1153,19 @@
   text-decoration: none;
 }
 
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+}
+
+.wordmarkMark {
+  display: block;
+  flex-shrink: 0;
+  height: 0.92em;
+  width: auto;
+}
+
 .wordmark em {
   font-family: var(--serif);
   font-style: italic;

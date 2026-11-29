@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 22 333 274" role="img" aria-label="NS SiteCraft Solutions">
+  <title>NS SiteCraft Solutions</title>
+  <defs>
+    <linearGradient id="nsg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fd1a1"/><stop offset="1" stop-color="#2fae8a"/></linearGradient>
+    <linearGradient id="nsg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ee7c8"/><stop offset=".55" stop-color="#4fb3d9"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+    <linearGradient id="nsg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4cc3f0"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+  </defs>
+  <rect x="41" y="63" width="52" height="150" rx="26" transform="rotate(20 67 138)" fill="url(#nsg1)"/>
+  <rect x="123" y="22" width="112" height="256" rx="56" transform="rotate(20 179 150)" fill="url(#nsg2)"/>
+  <rect x="238" y="110" width="96" height="184" rx="48" transform="rotate(20 286 202)" fill="url(#nsg3)"/>
+</svg>

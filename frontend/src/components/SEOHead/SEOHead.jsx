@@ -54,6 +54,8 @@ const SEOHead = ({
             <meta property="og:title" content={fullTitle} />
             <meta property="og:description" content={description} />
             <meta property="og:image" content={ogImage} />
+            {ogImage === DEFAULT_OG_IMAGE && <meta property="og:image:width" content="1200" />}
+            {ogImage === DEFAULT_OG_IMAGE && <meta property="og:image:height" content="630" />}
             <meta property="og:site_name" content={SITE_NAME} />
             <meta property="og:locale" content="en_IN" />
 

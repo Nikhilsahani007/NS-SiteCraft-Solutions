@@ -33,6 +33,7 @@ import { sendEnquiry, validateEnquiry } from '../../utils/sendEnquiry';
 import { business, homeFaqs } from '../../content/site';
 import { StackStrip, Commitments, Industries, Proof } from './TrustSections';
 import ProjectDemo from './ProjectDemo';
+import BrandMark from '../../components/BrandMark/BrandMark';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
@@ -894,8 +895,11 @@ const CinematicHome = () => {
           <div className={styles.footerTop}>
             <div className={styles.footerBrand} data-footer-col>
               <Link to="/" className={styles.footerLogo}>
-                <span className={styles.footerLogoMark}>NS</span>
-                <span className={styles.footerLogoName}>SiteCraft Solutions</span>
+                <BrandMark className={styles.footerLogoMark} size={40} />
+                <span className={styles.footerLogoText}>
+                  <span className={styles.footerLogoName}>NS SiteCraft</span>
+                  <span className={styles.footerLogoSub}>Solutions</span>
+                </span>
               </Link>
               <p className={styles.footerTagline}>
                 Turning ambitious ideas into digital experiences.<br />

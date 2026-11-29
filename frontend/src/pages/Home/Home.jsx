@@ -247,7 +247,7 @@ const Home = () => {
         name: 'NS SiteCraft Solutions',
         description: 'We build websites, web applications, and custom software for startups and small businesses in Hyderabad.',
         url: 'https://ns-sitecraft-solutions.vercel.app',
-        logo: 'https://ns-sitecraft-solutions.vercel.app/favicon.svg',
+        logo: 'https://ns-sitecraft-solutions.vercel.app/icon-512.png',
         address: {
             '@type': 'PostalAddress',
             addressLocality: 'Hyderabad',

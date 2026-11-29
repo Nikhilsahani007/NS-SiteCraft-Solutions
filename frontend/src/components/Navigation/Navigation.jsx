@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import styles from './Navigation.module.css';
+import BrandMark from '../BrandMark/BrandMark';
 
 const navLinks = [
   { id: 'services', label: 'Services' },
@@ -102,10 +103,11 @@ const Navigation = () => {
       <a className={styles.skip} href="#main">Skip to content</a>
       <div className={styles.inner}>
         <Link to="/" className={styles.logo} aria-label="NS SiteCraft Solutions — Home">
-          <span className={styles.logoMark}>NS</span>
-          <span className={styles.logoName}>SiteCraft</span>
-          <span className={styles.logoDivider}>/</span>
-          <span className={styles.logoSub}>Solutions</span>
+          <BrandMark className={styles.logoMark} size={30} />
+          <span className={styles.logoText}>
+            <span className={styles.logoName}>NS SiteCraft</span>
+            <span className={styles.logoSub}>Solutions</span>
+          </span>
         </Link>
 
         <nav className={`${styles.nav} ${menuOpen ? styles.navOpen : ''}`} aria-label="Primary navigation">

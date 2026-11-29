@@ -1160,25 +1160,37 @@
 .footerBrand {}
 
 .footerLogo {
-  display: flex;
-  align-items: baseline;
-  gap: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
   text-decoration: none;
   margin-bottom: 1.25rem;
 }
 
-.footerLogoMark {
-  font-family: 'DM Serif Display', 'Georgia', serif;
-  font-size: 1.25rem;
-  color: #3b82f6;
+.footerLogoMark { display: block; flex-shrink: 0; }
+
+.footerLogoText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
 }
 
 .footerLogoName {
   font-family: 'Inter', sans-serif;
-  font-size: 0.875rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.02em;
+}
+
+.footerLogoSub {
+  margin-top: 0.3rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
   font-weight: 600;
-  color: rgba(248, 250, 252, 0.75);
-  letter-spacing: -0.01em;
+  color: #7cb4ff;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
 }
 
 .footerTagline {

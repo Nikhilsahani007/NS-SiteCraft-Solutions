@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { business, company } from '../content/site';
 import { goTo } from './parts';
 import styles from './home.module.css';
+import BrandMark from '../components/BrandMark/BrandMark';
 
 const sections = [
   ['services', 'Services'],
@@ -28,11 +29,13 @@ const SiteFooter = () => {
         <div className={styles.footerBrand}>
           {isHome ? (
             <a className={styles.wordmark} href="#top" onClick={goTo('top')} aria-label={`${company.name}, back to top`}>
-              NS SiteCraft <em>Solutions</em>
+              <BrandMark className={styles.wordmarkMark} size={56} />
+              <span>NS SiteCraft <em>Solutions</em></span>
             </a>
           ) : (
             <Link className={styles.wordmark} to="/" aria-label={`${company.name}, home`}>
-              NS SiteCraft <em>Solutions</em>
+              <BrandMark className={styles.wordmarkMark} size={56} />
+              <span>NS SiteCraft <em>Solutions</em></span>
             </Link>
           )}
           <p className={styles.footerTag}>
