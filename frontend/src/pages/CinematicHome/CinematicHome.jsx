@@ -287,7 +287,7 @@ const CinematicHome = () => {
         autoSplit: true,
         onSplit: (self) =>
           gsap.from(self.lines, {
-            yPercent: 110,
+            yPercent: 0,
             duration: 1,
             ease: 'expo.out',
             stagger: 0.09,
@@ -473,6 +473,7 @@ const CinematicHome = () => {
               Websites, management systems and AI integrations for businesses, schools and community organisations.
             </p>
 
+            <p className={styles.heroSub}>Websites from ₹25,000 · <Link to="/pricing" style={{color:'inherit',textDecoration:'underline'}}>View pricing</Link></p>
             <div className={styles.heroCtas}>
               <a
                 href="#contact"
