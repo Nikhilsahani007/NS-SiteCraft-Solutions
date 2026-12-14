@@ -26,7 +26,7 @@ const SEOHead = ({
     ogImage = DEFAULT_OG_IMAGE,
 }) => {
     const fullTitle = title
-        ? `${title} | ${SITE_NAME}`
+        ? (title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`)
         : `${SITE_NAME} - Custom Web & Software Solutions in Hyderabad`;
     const canonicalUrl = `${SITE_URL}${canonicalPath}`;
 
