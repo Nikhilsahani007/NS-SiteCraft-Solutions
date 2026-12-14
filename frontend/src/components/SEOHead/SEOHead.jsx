@@ -22,6 +22,7 @@ const SEOHead = ({
     canonicalPath = '/',
     keywords = '',
     structuredData = null,
+    noindex = false,
     ogType = 'website',
     ogImage = DEFAULT_OG_IMAGE,
 }) => {
@@ -67,7 +68,7 @@ const SEOHead = ({
             <meta name="twitter:image" content={ogImage} />
 
             {/* Robots */}
-            <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+            <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
 
             {/* JSON-LD Structured Data */}
             {schemas.map((schema, i) => (
