@@ -7,7 +7,6 @@ import { siteTheme } from './design-system/theme/siteTheme';
 import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 import Navigation from './components/Navigation/Navigation';
 import ScrollToTop from './components/ScrollToTop/ScrollToTop';
-import CustomCursor from './components/CustomCursor/CustomCursor';
 import WhatsAppButton from './components/WhatsAppButton/WhatsAppButton';
 import RouteFade from './components/RouteFade/RouteFade';
 
@@ -86,7 +85,6 @@ function App() {
       <StyledThemeProvider theme={siteTheme}>
         <ErrorBoundary>
           <Router>
-            <CustomCursor />
             <ScrollToTop />
             <Navigation />
             <AnimatedRoutes />
