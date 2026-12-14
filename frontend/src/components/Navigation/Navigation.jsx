@@ -121,12 +121,13 @@ const Navigation = () => {
               >
                 {link.label}
               </a>
-            ))
+            )).concat(<Link key="pricing" to="/pricing" className={styles.navLink}>Pricing</Link>)
           ) : (
             <>
               <Link to="/" className={styles.navLink}>Home</Link>
               <Link to="/services" className={`${styles.navLink} ${location.pathname === '/services' ? styles.active : ''}`}>Services</Link>
               <Link to="/projects" className={`${styles.navLink} ${location.pathname === '/projects' ? styles.active : ''}`}>Work</Link>
+              <Link to="/pricing" className={`${styles.navLink} ${location.pathname === '/pricing' ? styles.active : ''}`}>Pricing</Link>
               <Link to="/about" className={`${styles.navLink} ${location.pathname === '/about' ? styles.active : ''}`}>About</Link>
               <Link to="/contact" className={`${styles.navLink} ${location.pathname === '/contact' ? styles.active : ''}`}>Contact</Link>
             </>
@@ -163,12 +164,13 @@ const Navigation = () => {
             <a key={link.id} href={`#${link.id}`} className={styles.drawerLink} onClick={e => scrollTo(e, link.id)}>
               {link.label}
             </a>
-          ))
+          )).concat(<Link key="pricing" to="/pricing" className={styles.drawerLink}>Pricing</Link>)
         ) : (
           <>
             <Link to="/" className={styles.drawerLink}>Home</Link>
             <Link to="/services" className={styles.drawerLink}>Services</Link>
             <Link to="/projects" className={styles.drawerLink}>Work</Link>
+            <Link to="/pricing" className={styles.drawerLink}>Pricing</Link>
             <Link to="/about" className={styles.drawerLink}>About</Link>
             <Link to="/contact" className={styles.drawerLink}>Contact</Link>
           </>
