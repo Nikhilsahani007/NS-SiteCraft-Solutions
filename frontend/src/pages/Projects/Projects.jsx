@@ -7,7 +7,7 @@ import styles from '../../sections/home.module.css';
 const seo = {
   title: 'Work: Web Applications, Software and Websites',
   description:
-    'A sample of web applications, software systems and websites built by NS SiteCraft Solutions, described by what they do and the technology behind them.',
+    'Explore live client work and studio projects from NS SiteCraft Solutions.',
   canonicalPath: '/projects',
   keywords: 'web application projects, software projects, MERN projects, website portfolio Hyderabad',
   structuredData: {
@@ -28,10 +28,10 @@ const Projects = () => {
         label="Work"
         title={
           <>
-            Things we have <em>built.</em>
+            Selected <em>work.</em>
           </>
         }
-        lede="Systems and products, described by what they do. Full case studies with screenshots and live links are being prepared. Ask us for a walkthrough of any project in the meantime."
+        lede="Explore our live client work and studio website. We publish projects with verifiable links and distinguish client delivery from our own work."
       />
 
       <section className={styles.sectionTight} aria-labelledby="projects-title">
@@ -68,11 +68,11 @@ const Projects = () => {
                 </div>
                 <div className={styles.projectBody}>
                   <p className={styles.projectText}>{p.description}</p>
-                  <ul className={styles.projectStack} aria-label="Technologies">
+                  {p.techStack.length > 0 && <ul className={styles.projectStack} aria-label="Technologies">
                     {p.techStack.map((t) => (
                       <li key={t}>{t}</li>
                     ))}
-                  </ul>
+                  </ul>}
                   {(p.demo || p.github) && (
                     <p className={styles.projectLinks}>
                       {p.demo && (

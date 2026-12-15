@@ -22,11 +22,12 @@ const SEOHead = ({
     canonicalPath = '/',
     keywords = '',
     structuredData = null,
+    noindex = false,
     ogType = 'website',
     ogImage = DEFAULT_OG_IMAGE,
 }) => {
     const fullTitle = title
-        ? `${title} | ${SITE_NAME}`
+        ? (title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`)
         : `${SITE_NAME} - Custom Web & Software Solutions in Hyderabad`;
     const canonicalUrl = `${SITE_URL}${canonicalPath}`;
 
@@ -67,7 +68,7 @@ const SEOHead = ({
             <meta name="twitter:image" content={ogImage} />
 
             {/* Robots */}
-            <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+            <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
 
             {/* JSON-LD Structured Data */}
             {schemas.map((schema, i) => (

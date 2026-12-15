@@ -34,6 +34,7 @@ import { business, homeFaqs } from '../../content/site';
 import { StackStrip, Commitments, Industries, Proof } from './TrustSections';
 import ProjectDemo from './ProjectDemo';
 import BrandMark from '../../components/BrandMark/BrandMark';
+import { featuredProjects } from '../../data/projects';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
@@ -95,32 +96,7 @@ const processSteps = [
   },
 ];
 
-const projects = [
-  {
-    id: 1,
-    label: 'Web Application',
-    title: 'Smart Customer Support Platform',
-    description: 'Real-time customer support platform with AI-ready chat interface, session management, and structured conversation workflows designed for scale.',
-    tech: ['React', 'Node.js', 'MongoDB'],
-    featured: true,
-  },
-  {
-    id: 2,
-    label: 'AI Solution',
-    title: 'E-Commerce Recommendation Engine',
-    description: 'Behavioral analysis system that surfaces personalized product recommendations from browsing and purchase patterns.',
-    tech: ['Python', 'Scikit-learn', 'REST API'],
-    featured: true,
-  },
-  {
-    id: 3,
-    label: 'Security System',
-    title: 'Network Security Dashboard',
-    description: 'Real-time network threat detection and classification system with intelligent monitoring for connected business environments.',
-    tech: ['Python', 'TensorFlow', 'Dashboard UI'],
-    featured: true,
-  },
-];
+const projects = featuredProjects.map(p => ({ ...p, label: p.category, tech: p.techStack }));
 
 const faqs = homeFaqs;
 
@@ -164,6 +140,7 @@ const ProjectCard = ({ project }) => (
     <div className={styles.projectTech}>
       {project.tech.map((t) => <span key={t} className={styles.techBadge}>{t}</span>)}
     </div>
+    {project.demo && <a className={styles.textLink} href={project.demo} target="_blank" rel="noopener noreferrer">Visit live website</a>}
     {project.result && (
       <div className={styles.projectResult}>
         <span className={styles.resultDot} />
@@ -310,7 +287,7 @@ const CinematicHome = () => {
         autoSplit: true,
         onSplit: (self) =>
           gsap.from(self.lines, {
-            yPercent: 110,
+            yPercent: 0,
             duration: 1,
             ease: 'expo.out',
             stagger: 0.09,
@@ -321,7 +298,7 @@ const CinematicHome = () => {
 
     // 2. Labels, ledes and short copy: a quiet fade-up.
     const rise = gsap.utils.toArray('[data-rise]', root);
-    gsap.set(rise, { autoAlpha: 0, y: 18 });
+    gsap.set(rise, { y: 12 });
     ScrollTrigger.batch(rise, {
       start: 'top 90%',
       once: true,
@@ -330,7 +307,7 @@ const CinematicHome = () => {
 
     // 3. Cards: a soft wave as each row enters.
     const cards = gsap.utils.toArray('[data-card]', root);
-    gsap.set(cards, { autoAlpha: 0, y: 44 });
+    gsap.set(cards, { y: 18 });
     ScrollTrigger.batch(cards, {
       start: 'top 88%',
       interval: 0.12,
@@ -377,7 +354,7 @@ const CinematicHome = () => {
     e.preventDefault();
     const el = document.getElementById(id);
     if (!el) return;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }, []);
 
   const handleFormChange = (e) => {
@@ -447,7 +424,7 @@ const CinematicHome = () => {
   return (
     <>
       <SEOHead
-        title="NS SiteCraft Solutions — Digital Craftsmanship for Ambitious Businesses"
+        title="Websites and Custom Software in Hyderabad"
         description="We design and build custom websites, web applications, and intelligent software for startups and businesses in Hyderabad. Thoughtfully engineered, built to perform."
         canonicalPath="/"
         keywords="web development Hyderabad, custom software, web application, AI solutions, business website, digital product studio"
@@ -477,26 +454,26 @@ const CinematicHome = () => {
           <div className={styles.heroContent} ref={heroTextRef}>
             <div className={styles.heroEyebrow} data-reveal="eyebrow">
               <span className={styles.eyebrowDot} />
-              Digital Studio · Hyderabad
+              Founder-led software studio · Hyderabad
             </div>
 
             <h1 className={styles.heroHeadline}>
               <span data-reveal="line" className={styles.headlineRow}>
-                We turn
+                We build
               </span>
               <span data-reveal="line" className={`${styles.headlineRow} ${styles.headlineAccent}`}>
-                ambitious ideas
+                websites and software
               </span>
               <span data-reveal="line" className={styles.headlineRow}>
-                into digital experiences.
+                for growing organisations.
               </span>
             </h1>
 
             <p className={styles.heroSub} data-reveal="sub">
-              Thoughtfully designed websites, intelligent software, and digital
-              products built to move businesses forward.
+              Websites, management systems and AI integrations for businesses, schools and community organisations.
             </p>
 
+            <p className={styles.heroSub}>Websites from ₹25,000 · <Link to="/pricing" style={{color:'inherit',textDecoration:'underline'}}>View pricing</Link></p>
             <div className={styles.heroCtas}>
               <a
                 href="#contact"
@@ -542,7 +519,7 @@ const CinematicHome = () => {
             </h2>
             <p className={styles.sectionSub} data-rise>
               Websites, software, AI features and the strategy that ties them
-              together. One small team, start to finish.
+              together. Founder-led delivery, start to finish.
             </p>
           </div>
 
@@ -564,7 +541,7 @@ const CinematicHome = () => {
               Recent <em>builds.</em>
             </h2>
             <p className={styles.sectionSub} data-rise>
-              A few recent projects, each one solving a specific problem.
+              Explore live client work and our own studio website.
             </p>
           </div>
 
@@ -633,11 +610,11 @@ const CinematicHome = () => {
             <div className={styles.aboutContent}>
               <div className={styles.sectionLabel} data-rise>The Studio</div>
               <h2 className={styles.aboutTitle} data-about-title>
-                A focused team. <br />A clear standard.
+                Founder-led. <br />A clear standard.
               </h2>
               <p className={styles.aboutParagraph} data-about-p data-rise>
                 NS SiteCraft Solutions is a boutique digital studio based in Hyderabad.
-                We work with startups and established businesses to design, build, and
+                Led by Nikhil Sahani, we work with educational institutions, startups and businesses to design, build, and
                 ship digital products that actually perform.
               </p>
               <p className={styles.aboutParagraph} data-about-p data-rise>

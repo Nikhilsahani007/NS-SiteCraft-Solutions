@@ -1905,3 +1905,13 @@
   .heroCtas { gap: 1.25rem; }
   .ctaPrimary { padding: 1rem 2rem; }
 }
+
+/* Keep hero copy legible and CTAs within reach on smaller screens. */
+.heroSub { color: #e2e8f0; }
+@media (max-height: 820px) and (min-width: 769px) {
+  .heroHeadline { font-size: clamp(2.5rem, 5vw, 4.75rem); }
+  .heroContent { padding-top: 5rem; padding-bottom: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main [data-reveal], .main [data-rise], .main [data-card] { opacity: 1 !important; visibility: visible !important; transform: none !important; clip-path: none !important; }
+}

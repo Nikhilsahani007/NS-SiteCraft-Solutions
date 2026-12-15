@@ -270,7 +270,7 @@ export const pricing = {
         'Multi-platform deployment',
         'Advanced automation',
         '12 months support',
-        'Dedicated project manager',
+        'Founder-led project coordination',
         'Custom integrations',
         'Scalable architecture',
         'Security audit',
